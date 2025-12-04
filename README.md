@@ -29,7 +29,7 @@ The program should output:
 **Output:**
 Car's minimum selling price: $42200  
 Car's maximum selling price: $44000  
-Sales person's commision range: $80 to $620  
+Sales person's commission range: $80 to $620  
 
 ### CH02PE20 Test 2
 **Input:**  
@@ -41,7 +41,7 @@ Sales person's commision range: $80 to $620
 **Output:**  
 Car's minimum selling price: $37200  
 Car's maximum selling price: $39000  
-Sales person's commision range: $80 to $620  
+Sales person's commission range: $80 to $620  
 
 
 ### CH02PE20 Test 3
@@ -52,9 +52,9 @@ Sales person's commision range: $80 to $620
 25  
 15  
 **Output:**  
-Car's minimum selling price: $37500
-Car's maximum selling price: $42000
-Sales person's commision range: $100 to $775
+Car's minimum selling price: $37500  
+Car's maximum selling price: $42000  
+Sales person's commission range: $100 to $775  
 
 ### CH02PE20 Test 4
 **Input:**  
@@ -64,9 +64,9 @@ Sales person's commision range: $100 to $775
 0  
 40  
 **Output:**  
-Car's minimum selling price: $5100
-Car's maximum selling price: $5150
-Sales person's commision range: $40 to $60
+Car's minimum selling price: $5100  
+Car's maximum selling price: $5150  
+Sales person's commission range: $40 to $60  
 
 ### CH02PE20 Test 5
 **Input:**  
@@ -76,6 +76,6 @@ Sales person's commision range: $40 to $60
 200  
 0  
 **Output:**  
-Car's minimum selling price: $10200
-Car's maximum selling price: $10450
-Sales person's commision range: $200 to $200
+Car's minimum selling price: $10200  
+Car's maximum selling price: $10450  
+Sales person's commission range: $200 to $200  
