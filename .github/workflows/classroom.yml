@@ -1,0 +1,125 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH02PE20 Test 1
+      id: ch02pe20-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE20 Test 1
+        setup-command: g++ CH02PE20.cpp -o test
+        command: "./test"
+        input: |-
+          42000
+          200
+          2000
+          20
+          30
+        expected-output: |-
+          Car's minimum selling price: $42200
+          Car's maximum selling price: $44000
+          Sales person's commission range: $80 to $620
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH02PE20 Test 2
+      id: ch02pe20-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE20 Test 2
+        setup-command: g++ CH02PE20.cpp -o test
+        command: "./test"
+        input: |-
+          37000
+          500
+          5000
+          25
+          15
+        expected-output: |-
+          Car's minimum selling price: $37500
+          Car's maximum selling price: $42000
+          Sales person's commission range: $100 to $775
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH02PE20 Test 3
+      id: ch02pe20-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE20 Test 3
+        setup-command: g++ CH02PE20.cpp -o test
+        command: "./test"
+        input: |-
+          37000
+          500
+          5000
+          25
+          15
+        expected-output: |-
+          Car's minimum selling price: $37500
+          Car's maximum selling price: $42000
+          Sales person's commission range: $100 to $775
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH02PE20 Test 4
+      id: ch02pe20-test-4
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE20 Test 4
+        setup-command: g++ CH02PE20.cpp -o test
+        command: "./test"
+        input: |-
+          5000
+          100
+          150
+          0
+          40
+        expected-output: |-
+          Car's minimum selling price: $5100
+          Car's maximum selling price: $5150
+          Sales person's commission range: $40 to $60
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH02PE20 Test 5
+      id: ch02pe20-test-5
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE20 Test 5
+        setup-command: g++ CH02PE20.cpp -o test
+        command: "./test"
+        input: |-
+          10000
+          200
+          450
+          200
+          0
+        expected-output: |-
+          Car's minimum selling price: $10200
+          Car's maximum selling price: $10450
+          Sales person's commission range: $200 to $200
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH02PE20-TEST-1_RESULTS: "${{steps.ch02pe20-test-1.outputs.result}}"
+        CH02PE20-TEST-2_RESULTS: "${{steps.ch02pe20-test-2.outputs.result}}"
+        CH02PE20-TEST-3_RESULTS: "${{steps.ch02pe20-test-3.outputs.result}}"
+        CH02PE20-TEST-4_RESULTS: "${{steps.ch02pe20-test-4.outputs.result}}"
+        CH02PE20-TEST-5_RESULTS: "${{steps.ch02pe20-test-5.outputs.result}}"
+      with:
+        runners: ch02pe20-test-1,ch02pe20-test-2,ch02pe20-test-3,ch02pe20-test-4,ch02pe20-test-5
