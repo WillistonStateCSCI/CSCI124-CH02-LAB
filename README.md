@@ -26,7 +26,7 @@ The program should output:
 2000  
 20  
 30  
-**Output:**
+**Output:**  
 Car's minimum selling price: $42200  
 Car's maximum selling price: $44000  
 Sales person's commission range: $80 to $620  
